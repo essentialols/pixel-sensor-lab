@@ -10,3 +10,6 @@
 [submodule "sensors/fingerprint-camera"]
 	path = sensors/fingerprint-camera
 	url = https://example.invalid/private/sensor-repo-3.git
+[submodule "sensors/amp-eavesdrop"]
+	path = sensors/amp-eavesdrop
+	url = https://example.invalid/private/sensor-repo-6.git
