@@ -13,3 +13,6 @@
 [submodule "sensors/amp-eavesdrop"]
 	path = sensors/amp-eavesdrop
 	url = https://example.invalid/private/sensor-repo-6.git
+[submodule "sensors/tpu-cpa"]
+	path = sensors/tpu-cpa
+	url = https://example.invalid/private/sensor-repo-4.git
