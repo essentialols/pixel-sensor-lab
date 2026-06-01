@@ -1,18 +1,24 @@
 [submodule "sensors/mag-gradiometer"]
 	path = sensors/mag-gradiometer
 	url = https://example.invalid/private/sensor-repo-2.git
+	branch = master
 [submodule "sensors/tof-rangefinder"]
 	path = sensors/tof-rangefinder
 	url = https://example.invalid/private/sensor-repo-1.git
+	branch = main
 [submodule "sensors/uwb-rangefinder"]
 	path = sensors/uwb-rangefinder
 	url = https://github.com/essentialols/pixel-uwb-rangefinder.git
+	branch = main
 [submodule "sensors/fingerprint-camera"]
 	path = sensors/fingerprint-camera
 	url = https://example.invalid/private/sensor-repo-3.git
+	branch = master
 [submodule "sensors/amp-eavesdrop"]
 	path = sensors/amp-eavesdrop
 	url = https://example.invalid/private/sensor-repo-6.git
+	branch = main
 [submodule "sensors/tpu-cpa"]
 	path = sensors/tpu-cpa
 	url = https://example.invalid/private/sensor-repo-4.git
+	branch = main
