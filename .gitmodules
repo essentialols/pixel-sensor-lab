@@ -22,3 +22,7 @@
 	path = sensors/tpu-cpa
 	url = https://example.invalid/private/sensor-repo-4.git
 	branch = main
+[submodule "sensors/haptic-microphone"]
+	path = sensors/haptic-microphone
+	url = https://example.invalid/private/sensor-repo-5.git
+	branch = main
