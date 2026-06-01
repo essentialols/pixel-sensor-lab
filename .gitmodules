@@ -1,7 +1,7 @@
 [submodule "sensors/mag-gradiometer"]
 	path = sensors/mag-gradiometer
 	url = https://example.invalid/private/sensor-repo-2.git
-	branch = master
+	branch = main
 [submodule "sensors/tof-rangefinder"]
 	path = sensors/tof-rangefinder
 	url = https://example.invalid/private/sensor-repo-1.git
@@ -13,7 +13,7 @@
 [submodule "sensors/fingerprint-camera"]
 	path = sensors/fingerprint-camera
 	url = https://example.invalid/private/sensor-repo-3.git
-	branch = master
+	branch = main
 [submodule "sensors/amp-eavesdrop"]
 	path = sensors/amp-eavesdrop
 	url = https://example.invalid/private/sensor-repo-6.git
