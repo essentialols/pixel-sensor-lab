@@ -67,7 +67,7 @@ The `../<repo>` links in the tables above only resolve when the sensor repos are
 | `sensors/amp-eavesdrop`      | CS35L41 speaker amplifiers         |
 | `sensors/haptic-microphone`  | CS40L26A haptic driver             |
 
-The `amp-eavesdrop` and `haptic-microphone` sensors have no row in the project tables above; `HARDWARE.md` covers the speaker-amplifier work. A plain clone leaves `sensors/*` empty. Fetching the submodules needs access to each of those repositories:
+The `amp-eavesdrop` and `haptic-microphone` sensors have no row in the project tables above; `HARDWARE.md` covers the speaker-amplifier work. A plain clone leaves `sensors/*` empty. The URLs in `.gitmodules` for the private sensor repos are placeholders (`example.invalid`); set them to your own copies with `git config -f .gitmodules submodule.<path>.url <url>` before running the helper. Fetching the submodules needs access to each of those repositories:
 
 ```bash
 ./sync-submodules.sh            # init + check out each submodule at the pointer recorded here
