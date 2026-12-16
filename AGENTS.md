@@ -119,7 +119,7 @@ This repo is public.
 ## Stale or inconsistent docs
 
 - `HANDOVER.md`: says 14 experiments (the log has 18), describes "Record: OFF/ON" buttons (the source has `REC`/`STOP`, `BG`/`BG STOP`, `CAL`, `LIGHT`, `SNAP`), lists `RecordingService.java` twice in its `javac` line, and its manual daemon command differs from what `launch.sh` runs.
-- `HARDWARE.md`: its submodule table lists five submodules; `.gitmodules` has seven (`sensors/tpu-cpa` and `sensors/haptic-microphone` are missing).
+- `HARDWARE.md`: its submodule table lists five submodules; `.gitmodules` has seven (two of them are missing from the table).
 - The docs disagree on part numbers that no code here can settle: the IMU is LSM6DSR in `README.md`, LSM6DSV in `HANDOVER.md` and `APPLICATIONS.md`, and ICM45631 in `HARDWARE.md`; the barometer is BMP390 in `README.md` and ICP20100 elsewhere; GNSS is BCM47765 in `README.md` and BCM4775 in `HARDWARE.md`; the touch controller differs too. `HARDWARE.md` states it was derived from the kernel source and a live sensor dump. Check on the device before relying on any of them.
 - `README.md` status columns for the submodule projects are maintained by hand; the submodule repos are the source of truth.
 - `SESSION3_FINDINGS.md` says `tools/patch_registry.py` "needs format correction".

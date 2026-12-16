@@ -57,17 +57,17 @@ This repo is the umbrella: it holds the sensor inventory and methodology below, 
 
 The `../<repo>` links in the tables above only resolve when the sensor repos are checked out next to this one. The same repos are pinned here as git submodules (`.gitmodules`, every entry tracking `main`):
 
-| Submodule path               | Repository (from `.gitmodules`)         | Sensor / chip                      |
-| ---------------------------- | --------------------------------------- | ---------------------------------- |
-| `sensors/tof-rangefinder`    | `essentialols/pixel-tof-rangefinder`    | VL53L1 laser ToF                   |
-| `sensors/uwb-rangefinder`    | `essentialols/pixel-uwb-rangefinder`    | DW3000 UWB                         |
-| `sensors/mag-gradiometer`    | `essentialols/pixel-mag-gradiometer`    | Dual MMC56X3X magnetometer         |
-| `sensors/fingerprint-camera` | `essentialols/pixel-fingerprint-camera` | Goodix optical fingerprint sensor  |
-| `sensors/tpu-cpa`            | `essentialols/pixel-tpu-cpa`            | EdgeTPU                            |
-| `sensors/amp-eavesdrop`      | `essentialols/amp-eavesdrop`            | CS35L41 speaker amplifiers         |
-| `sensors/haptic-microphone`  | `essentialols/haptic-microphone`        | CS40L26A haptic driver             |
+| Submodule path               | Sensor / chip                      |
+| ---------------------------- | ---------------------------------- |
+| `sensors/tof-rangefinder`    | VL53L1 laser ToF                   |
+| `sensors/uwb-rangefinder`    | DW3000 UWB                         |
+| `sensors/mag-gradiometer`    | Dual MMC56X3X magnetometer         |
+| `sensors/fingerprint-camera` | Goodix optical fingerprint sensor  |
+| `sensors/tpu-cpa`            | EdgeTPU                            |
+| `sensors/amp-eavesdrop`      | CS35L41 speaker amplifiers         |
+| `sensors/haptic-microphone`  | CS40L26A haptic driver             |
 
-`amp-eavesdrop` and `haptic-microphone` have no row in the project tables above; `HARDWARE.md` covers the speaker-amplifier work. A plain clone leaves `sensors/*` empty. Fetching the submodules needs access to each of those repositories:
+The `amp-eavesdrop` and `haptic-microphone` sensors have no row in the project tables above; `HARDWARE.md` covers the speaker-amplifier work. A plain clone leaves `sensors/*` empty. Fetching the submodules needs access to each of those repositories:
 
 ```bash
 ./sync-submodules.sh            # init + check out each submodule at the pointer recorded here
@@ -179,7 +179,7 @@ Earlier approaches that the findings documents record as dead ends or partial ar
 The scripts are written for one setup and hardcode it:
 
 - a macOS host with the Android SDK under `~/Library/Android/sdk` (NDK `27.0.12077973`, build-tools `35.0.0`, the newest installed platform), `javac`, `zip`, `keytool` and `python3`;
-- an SSH host alias `h1` that has `adb` and the phone attached -- every device command goes through `ssh h1 "adb ..."` and files are staged with `scp`;
+- an SSH host alias (`h1` in the scripts, edit to match yours) that has `adb` and the phone attached -- every device command goes through `ssh <host> "adb ..."` and files are staged with `scp`;
 - the phone rooted with SELinux permissive.
 
 ```bash
