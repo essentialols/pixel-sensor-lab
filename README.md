@@ -179,7 +179,7 @@ Earlier approaches that the findings documents record as dead ends or partial ar
 The scripts are written for one setup and hardcode it:
 
 - a macOS host with the Android SDK under `~/Library/Android/sdk` (NDK `27.0.12077973`, build-tools `35.0.0`, the newest installed platform), `javac`, `zip`, `keytool` and `python3`;
-- an SSH host alias (`h1` in the scripts, edit to match yours) that has `adb` and the phone attached -- every device command goes through `ssh <host> "adb ..."` and files are staged with `scp`;
+- an SSH host alias for a build host (hardcoded in the scripts, edit to match yours) that has `adb` and the phone attached -- every device command goes through `ssh <host> "adb ..."` and files are staged with `scp`;
 - the phone rooted with SELinux permissive.
 
 ```bash

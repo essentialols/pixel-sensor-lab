@@ -33,7 +33,7 @@ The only offline-safe commands are the Python ones. Every shell script except `s
 ## Environment the scripts assume
 
 - macOS host with the Android SDK at `~/Library/Android/sdk`: NDK `27.0.12077973` (the `darwin-x86_64` prebuilt toolchain, target `aarch64-linux-android33`), build-tools `35.0.0`, and the newest directory under `platforms/`. `tools/build_sensor_tools.sh` also looks for `d8` there.
-- An SSH host alias `h1` with `adb` and the phone attached. Device commands are `ssh h1 "adb ..."`; files are staged through `h1:/tmp/` with `scp`. Nothing calls a local `adb`.
+- An SSH host alias for the build host with `adb` and the phone attached. Device commands are `ssh <build-host> "adb ..."`; files are staged through `<build-host>:/tmp/` with `scp`. Nothing calls a local `adb`.
 - Phone: rooted (`su`), SELinux permissive. Binaries and recordings live in `/data/local/tmp/`.
 - No environment variables are read apart from `$HOME`. The TCP port `8765` is hardcoded in `launch.sh`, `RipenessActivity` and `RecordingService`.
 
@@ -112,7 +112,7 @@ This repo is public.
 - `tools/build_sensor_tools.sh` compiles only `SensorCapture.java`, yet `tools/capture_spectral.sh` falls back to that dex and then runs the class `SpectralCapture`. `SensorCapture`'s event capture is a stub that prints a message. `SESSION2_FINDINGS.md` records the `SpectralCapture` binder route as blocked on the phone.
 - `tools/SensorParse.java` declares `public class SensorParse2`, so it does not compile under that file name.
 - `tools/quickstart.sh` needs `/tmp/spec_dex/classes.dex` to exist already. `tools/multi_sensor_capture.sh` needs `/data/local/tmp/tof`, `/data/local/tmp/bpf_hist_stream` and `spectral.dex` on the phone; none are built here.
-- `tools/unlock_spectral.sh` uses repo-root-relative paths (`tools/patch_registry.py`), so it only works from the repo root, and it prints a `./capture_spectral.sh` hint that is wrong from there. Its `adb pull` and `adb push` run on `h1` while the patch step runs locally, with no copy between the two. `EXPERIMENTS.yaml` E001 marks the registry approach a dead end.
+- `tools/unlock_spectral.sh` uses repo-root-relative paths (`tools/patch_registry.py`), so it only works from the repo root, and it prints a `./capture_spectral.sh` hint that is wrong from there. Its `adb pull` and `adb push` run on the build host while the patch step runs locally, with no copy between the two. `EXPERIMENTS.yaml` E001 marks the registry approach a dead end.
 - `tools/aoc_spy.c` is a sketch: the probed function name and argument layout are guesses stated in its own comments.
 - Older captures (`data/fused_capture_E013.jsonl`, `data/distance_characterization_E015.jsonl`, `data/fruit/test_ambient_*.jsonl`) use an earlier line format (`t`, `acc`, `gain`, `raw`, `idx`, `tof`) and contain saturated ToF histograms, which the analysis scripts filter out with the `photons < 1e8` check.
 
